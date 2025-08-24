@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gradient Generator</title>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  background-image: linear-gradient(to right, #c57070, #5c90aa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  transition: background-image 0.4s ease;
+}
+
+section {
+  text-align: center;
+  padding: 30px 25px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  max-width: 420px;
+  width: 90%;
+}
+
+
+button {
+  padding: 12px 20px;
+  margin: 10px 5px;
+  border: none;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+#myButton {
+  background-color: #8e44ad; 
+}
+
+#myButton:hover {
+  background-color: #732d91;
+}
+
+#myButton2 {
+  background-color: #3498db;
+}
+
+#myButton2:hover {
+  background-color: #2c80b4;
+}
+
+h2 {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.copyCode {
+  margin-top: 15px;
+  background-color: #f4f4f4;
+  color: #222;
+  padding: 12px 15px;
+  border-radius: 6px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: all;
+  transition: background-color 0.3s ease;
+  word-break: break-word;
+}
+
+.copyCode:hover {
+  background-color: #e0e0e0;
+}
+
+  </style>
+</head>
+<body>
+  <section>
+    <div>
+      <button id="myButton">Change Color 1</button>
+      <button id="myButton2">Change Color 2</button>
+    </div>
+    <h2>Copy your code here</h2>
+    <div class="copyCode" id="codeBox">
+      background-image: linear-gradient(to right, #051937, #008793);
+    </div>
+  </section>
+
+  <script>
+    const btn1 = document.getElementById('myButton');
+    const btn2 = document.getElementById('myButton2');
+    const codeBox = document.getElementById('codeBox');
+    let color1 = "#c57070";
+    let color2 = "#5c90aa";
+    const hexValues = () => {
+      const hex = '0123456789abcdef';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += hex[Math.floor(Math.random() * hex.length)];
+      }
+      return color;
+    };
+    const applyGradient = () => {
+      const gradient = `linear-gradient(to right, ${color1}, ${color2})`;
+      document.body.style.backgroundImage = gradient;
+      codeBox.textContent = `background-image: ${gradient};`;
+    };
+
+    const handleButton1 = () => {
+      color1 = hexValues();
+      applyGradient();
+    };
+
+    const handleButton2 = () => {
+      color2 = hexValues();
+      applyGradient();
+    };
+
+    btn1.addEventListener('click', handleButton1);
+    btn2.addEventListener('click', handleButton2);
+    codeBox.addEventListener('click',()=>{
+        navigator.clipboard.writeText(codeBox.innerText);
+    })
+  </script>
+</body>
+</html>
